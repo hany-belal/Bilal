@@ -3,6 +3,7 @@ services:
     name: bilal-hany-api
     runtime: node
     plan: free
+    region: frankfurt
     rootDir: bilal-hany-server
     buildCommand: npm install
     startCommand: npm start
@@ -11,6 +12,15 @@ services:
       - key: NODE_ENV
         value: production
       - key: DATABASE_URL
-        sync: false
+        fromDatabase:
+          name: bilal-hany-db
+          property: connectionString
       - key: JWT_SECRET
         generateValue: true
+
+databases:
+  - name: bilal-hany-db
+    plan: free
+    region: frankfurt
+    databaseName: bilal_hany
+    user: bilal_hany
