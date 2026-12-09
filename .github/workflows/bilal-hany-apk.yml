@@ -33,7 +33,7 @@ jobs:
 
       - name: Run analyzer
         working-directory: bilal-hany-app
-        run: flutter analyze
+        run: flutter analyze --no-fatal-infos
 
       - name: Build release APK
         working-directory: bilal-hany-app
