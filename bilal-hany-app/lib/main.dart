@@ -248,7 +248,7 @@ class _ChatScreenState extends State<ChatScreen> {
       if (raw is! Map) return;
       final m = Map<String, dynamic>.from(raw);
       if (m['conversationKey'] != null) {
-        final expected = [Api.me['id'].toString(), otherId.toString()]..sort();
+        final expected = [(Api.me['id'] as num).toInt(), otherId]..sort();
         if (m['conversationKey'].toString() != expected.join(':')) return;
       }
       if (!mounted) return;
