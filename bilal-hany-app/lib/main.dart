@@ -61,7 +61,7 @@ class AuthScreen extends StatefulWidget {
 }
 
 class _AuthScreenState extends State<AuthScreen> {
-  final url = TextEditingController(text: const String.fromEnvironment('API_BASE_URL'));
+  final url = TextEditingController(text: const String.fromEnvironment('API_BASE_URL', defaultValue: 'https://bilal-hany-api-production.up.railway.app'));
   final username = TextEditingController();
   final password = TextEditingController();
   bool register = false, busy = false, hidePassword = true;
@@ -108,7 +108,7 @@ class _AuthScreenState extends State<AuthScreen> {
           const SizedBox(height: 8),
           const Text('مراسلاتك الخاصة، بحسابك الحقيقي', textAlign: TextAlign.center, style: TextStyle(color: muted)),
           const SizedBox(height: 30),
-          TextField(controller: url, keyboardType: TextInputType.url, decoration: const InputDecoration(labelText: 'رابط السيرفر HTTPS', hintText: 'https://your-service.onrender.com', prefixIcon: Icon(Icons.dns_outlined), border: OutlineInputBorder())),
+          TextField(controller: url, keyboardType: TextInputType.url, decoration: const InputDecoration(labelText: 'رابط السيرفر', hintText: 'https://bilal-hany-api-production.up.railway.app', prefixIcon: Icon(Icons.dns_outlined), border: OutlineInputBorder())),
           const SizedBox(height: 14),
           TextField(controller: username, autocorrect: false, textInputAction: TextInputAction.next, decoration: const InputDecoration(labelText: 'اسم المستخدم', hintText: 'bilal_123', prefixIcon: Icon(Icons.person_outline), border: OutlineInputBorder())),
           const SizedBox(height: 14),
