@@ -63,3 +63,4 @@ jobs:
         run: npm install
       - name: Check server syntax
         run: npm run check
+# Rebuild after API URL normalization fix.
