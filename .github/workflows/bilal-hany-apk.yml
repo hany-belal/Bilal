@@ -5,6 +5,7 @@ on:
   push:
     paths:
       - "bilal-hany-app/**"
+      - "bilal-hany-server/**"
       - ".github/workflows/bilal-hany-apk.yml"
 
 permissions:
@@ -45,3 +46,20 @@ jobs:
           name: bilal-hany-release-apk
           path: bilal-hany-app/build/app/outputs/flutter-apk/app-release.apk
           if-no-files-found: error
+
+  check-server:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: bilal-hany-server
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Install dependencies
+        run: npm install
+      - name: Check server syntax
+        run: npm run check
