@@ -217,7 +217,7 @@ class _ChatScreenState extends State<ChatScreen> {
   bool loading = true, sending = false;
   String? error;
 
-  int get otherId => (widget.user['id'] as num).toInt();
+  int get otherId => int.parse(widget.user['id'].toString());
 
   @override
   void initState() { super.initState(); loadHistory(); connectSocket(); }
@@ -248,7 +248,7 @@ class _ChatScreenState extends State<ChatScreen> {
       if (raw is! Map) return;
       final m = Map<String, dynamic>.from(raw);
       if (m['conversationKey'] != null) {
-        final expected = [(Api.me['id'] as num).toInt(), otherId]..sort();
+        final expected = [int.parse(Api.me['id'].toString()), otherId]..sort();
         if (m['conversationKey'].toString() != expected.join(':')) return;
       }
       if (!mounted) return;
