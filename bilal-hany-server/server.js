@@ -26,12 +26,12 @@ const pool = new Pool({
 });
 
 app.use(helmet());
-app.use(cors({ origin: process.env.ALLOWED_ORIGIN ? process.env.ALLOWED_ORIGIN.split(",") : true }));
+app.use(cors({ origin: process.env.ALLOWED_ORIGIN ? process.env.ALLOWED_ORIGIN.split(",") : false }));
 app.use(express.json({ limit: "16kb" }));
 app.use("/api/", rateLimit({ windowMs: 15 * 60 * 1000, limit: 150, standardHeaders: true, legacyHeaders: false }));
 
 const io = new Server(server, {
-  cors: { origin: process.env.ALLOWED_ORIGIN ? process.env.ALLOWED_ORIGIN.split(",") : true, methods: ["GET", "POST"] },
+  cors: { origin: process.env.ALLOWED_ORIGIN ? process.env.ALLOWED_ORIGIN.split(",") : false, methods: ["GET", "POST"] },
   maxHttpBufferSize: 1e6
 });
 
