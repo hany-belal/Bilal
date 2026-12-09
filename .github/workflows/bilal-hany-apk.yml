@@ -1,0 +1,47 @@
+name: Build Bilal Hany APK
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - "bilal-hany-app/**"
+      - ".github/workflows/bilal-hany-apk.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+
+      - name: Create Android project wrapper
+        working-directory: bilal-hany-app
+        run: flutter create --platforms=android --project-name=bilal_hany .
+
+      - name: Resolve packages
+        working-directory: bilal-hany-app
+        run: flutter pub get
+
+      - name: Run analyzer
+        working-directory: bilal-hany-app
+        run: flutter analyze
+
+      - name: Build release APK
+        working-directory: bilal-hany-app
+        run: flutter build apk --release
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: bilal-hany-release-apk
+          path: bilal-hany-app/build/app/outputs/flutter-apk/app-release.apk
+          if-no-files-found: error
